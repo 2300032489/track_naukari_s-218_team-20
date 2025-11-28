@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Header from '../../components/ui/Header';
 import WelcomeCard from './components/WelcomeCard';
 import MetricsCard from './components/MetricsCard';
@@ -30,6 +31,7 @@ const DocumentHead = ({ title, description }) => {
 };
 
 const HomepageDashboard = () => {
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
 
   // Mock user data
@@ -192,7 +194,7 @@ const HomepageDashboard = () => {
 
   const handleLogout = () => {
     setUser(null);
-    // Redirect to login would happen here
+    navigate('/login');
   };
 
   if (!user) {

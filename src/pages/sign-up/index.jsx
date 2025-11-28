@@ -28,21 +28,21 @@ const SignUp = () => {
 
   const validatePhoneNumber = (phone) => {
     const phoneRegex = /^\+91\s?[6-9]\d{4}\s?\d{5}$/;
-    return phoneRegex?.test(phone);
+    return phoneRegex.test(phone);
   };
 
   const validateEmail = (email) => {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
-    return emailRegex?.test(email);
+    return emailRegex.test(email);
   };
 
   const validatePassword = (password) => {
-    const hasUpperCase = /[A-Z]/?.test(password);
-    const hasLowerCase = /[a-z]/?.test(password);
-    const hasNumbers = /\d/?.test(password);
-    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/?.test(password);
+    const hasUpperCase = /[A-Z]/.test(password);
+    const hasLowerCase = /[a-z]/.test(password);
+    const hasNumbers = /\d/.test(password);
+    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
     const hasMinLength = password?.length >= 8;
-    
+
     return hasUpperCase && hasLowerCase && hasNumbers && hasSpecialChar && hasMinLength;
   };
 
@@ -74,7 +74,11 @@ const SignUp = () => {
     } else {
       const birthDate = new Date(formData.dateOfBirth);
       const today = new Date();
-      const age = today?.getFullYear() - birthDate?.getFullYear();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
       if (age < 16) {
         newErrors.dateOfBirth = 'You must be at least 16 years old';
       }
@@ -139,7 +143,7 @@ const SignUp = () => {
 
   const handleSubmit = async (e) => {
     e?.preventDefault();
-    
+
     if (!validateStep2()) {
       return;
     }
@@ -149,7 +153,7 @@ const SignUp = () => {
     try {
       // Mock API call - simulate registration
       await new Promise(resolve => setTimeout(resolve, 2000));
-      
+
       // Mock successful registration
       const userData = {
         id: Date.now(),
@@ -166,7 +170,7 @@ const SignUp = () => {
       localStorage.setItem('jobTracker_isAuthenticated', 'true');
 
       // Navigate to dashboard
-      navigate('/homepage-dashboard');
+      navigate('/dashboard');
     } catch (error) {
       setErrors({ submit: 'Registration failed. Please try again.' });
     } finally {
@@ -178,10 +182,10 @@ const SignUp = () => {
     <div className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
         <FormHeader />
-        
+
         <div className="bg-card rounded-xl shadow-elevated p-8 border border-border">
           <ProgressIndicator currentStep={currentStep} totalSteps={2} />
-          
+
           <form onSubmit={handleSubmit} className="space-y-8">
             {currentStep === 1 ? (
               <PersonalInfoSection
@@ -240,7 +244,7 @@ const SignUp = () => {
                   >
                     Back
                   </Button>
-                  
+
                   <Button
                     type="submit"
                     variant="default"
@@ -267,6 +271,20 @@ const SignUp = () => {
             <a href="#" className="text-primary hover:text-primary/80 font-medium">
               Privacy Policy
             </a>
+          </p>
+        </div>
+
+        {/* Sign In Link - NEW */}
+        <div className="mt-6 text-center">
+          <p className="text-sm text-text-secondary">
+            Already have an account?{' '}
+            <button
+              type="button"
+              onClick={() => navigate('/login')}
+              className="text-primary hover:text-primary/80 font-medium underline"
+            >
+              Sign In
+            </button>
           </p>
         </div>
       </div>
